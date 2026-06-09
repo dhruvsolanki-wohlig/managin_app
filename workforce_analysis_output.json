@@ -1,0 +1,167 @@
+{
+    "overview": {
+        "unique_employees": 31,
+        "total_project_allocations": 28,
+        "allocated_employees": 24,
+        "unallocated_employees": 7
+    },
+    "unallocated_employees_list": [
+        {
+            "name": "Samay Gada",
+            "current_role": "Tech Lead",
+            "reporting_to": "Chintan Shah",
+            "reason": "Project field value in source data: null"
+        },
+        {
+            "name": "Siddesh Kale",
+            "current_role": "Software Developer",
+            "reporting_to": "Dhruv Gansinghani",
+            "reason": "Project field value in source data: No Task"
+        },
+        {
+            "name": "Nishant Patil",
+            "current_role": "Software Developer",
+            "reporting_to": "Dhruv Gansinghani",
+            "reason": "Project field value in source data: No Task"
+        },
+        {
+            "name": "Chintan Limbad",
+            "current_role": "Data Engineer - Fresher",
+            "reporting_to": "Rajvee Gala",
+            "reason": "Project field value in source data: No Task"
+        },
+        {
+            "name": "Praveen Kumar",
+            "current_role": "Gen AI - Fresher",
+            "reporting_to": "Samay Gada",
+            "reason": "Project field value in source data: No Task"
+        },
+        {
+            "name": "Jigar Rambhiya",
+            "current_role": "Machine learning - Intern",
+            "reporting_to": "Rajvee Gala",
+            "reason": "Project field value in source data: No Task"
+        },
+        {
+            "name": "Rajvee Gala",
+            "current_role": "Data Analysist",
+            "reporting_to": "Chintan Shah",
+            "reason": "Project field value in source data: IKS SRE"
+        }
+    ],
+    "project_allocations": [
+        {
+            "project_name": "Apollo Hospital",
+            "employee_count": 1,
+            "employee_names": [
+                "Mustafa Mohammed"
+            ]
+        },
+        {
+            "project_name": "Jindal Steel",
+            "employee_count": 3,
+            "employee_names": [
+                "Bilal Sani",
+                "Jainam Nisar",
+                "Naveed Shaikh"
+            ]
+        },
+        {
+            "project_name": "JM Finance",
+            "employee_count": 2,
+            "employee_names": [
+                "Osama Patel",
+                "Swaraj Baswad"
+            ]
+        },
+        {
+            "project_name": "Mahindra CFO",
+            "employee_count": 2,
+            "employee_names": [
+                "Dhruv Gansinghani",
+                "Arham Sangoi"
+            ]
+        },
+        {
+            "project_name": "Pocket Studio",
+            "employee_count": 1,
+            "employee_names": [
+                "Hanishka Jain"
+            ]
+        },
+        {
+            "project_name": "TUI",
+            "employee_count": 1,
+            "employee_names": [
+                "Ramesh Lodh"
+            ]
+        },
+        {
+            "project_name": "Vaulty",
+            "employee_count": 3,
+            "employee_names": [
+                "Pratik Sawant",
+                "Jagruti Shah",
+                "Agam Shah"
+            ]
+        },
+        {
+            "project_name": "Weekly automation task",
+            "employee_count": 3,
+            "employee_names": [
+                "Shubham Jain",
+                "Shubham Satpute",
+                "Parth Gala"
+            ]
+        },
+        {
+            "project_name": "GenAI Learning Task",
+            "employee_count": 6,
+            "employee_names": [
+                "Aryan Gupta",
+                "Dhruv Solanki",
+                "Nishita Patel",
+                "Krishank Daga",
+                "Dhruv Bharwada",
+                "Harsh Mishra"
+            ]
+        },
+        {
+            "project_name": "E-Mail automation",
+            "employee_count": 2,
+            "employee_names": [
+                "Dhruv Bharwada",
+                "Harsh Mishra"
+            ]
+        },
+        {
+            "project_name": "Vaultify",
+            "employee_count": 3,
+            "employee_names": [
+                "Akshay Ahuja",
+                "Sakshi Patil",
+                "Jagruti Shah"
+            ]
+        }
+    ],
+    "relationship_logs": [
+        "Project 'Apollo Hospital': 1 employees — Mustafa Mohammed",
+        "Project 'Jindal Steel': 3 employees — Bilal Sani, Jainam Nisar, Naveed Shaikh",
+        "Project 'JM Finance': 2 employees — Osama Patel, Swaraj Baswad",
+        "Project 'Mahindra CFO': 2 employees — Dhruv Gansinghani, Arham Sangoi",
+        "Project 'Pocket Studio': 1 employees — Hanishka Jain",
+        "Project 'TUI': 1 employees — Ramesh Lodh",
+        "Project 'Vaulty': 3 employees — Pratik Sawant, Jagruti Shah, Agam Shah",
+        "Project 'Weekly automation task': 3 employees — Shubham Jain, Shubham Satpute, Parth Gala",
+        "Project 'GenAI Learning Task': 6 employees — Aryan Gupta, Dhruv Solanki, Nishita Patel, Krishank Daga, Dhruv Bharwada, Harsh Mishra",
+        "Project 'E-Mail automation': 2 employees — Dhruv Bharwada, Harsh Mishra",
+        "Project 'Vaultify': 3 employees — Akshay Ahuja, Sakshi Patil, Jagruti Shah",
+        "Unallocated 'Samay Gada': project field was null",
+        "Unallocated 'Siddesh Kale': project field was No Task",
+        "Unallocated 'Nishant Patil': project field was No Task",
+        "Unallocated 'Chintan Limbad': project field was No Task",
+        "Unallocated 'Praveen Kumar': project field was No Task",
+        "Unallocated 'Jigar Rambhiya': project field was No Task",
+        "Unallocated 'Rajvee Gala': project field was IKS SRE"
+    ]
+}

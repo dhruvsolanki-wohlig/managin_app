@@ -1,0 +1,188 @@
+2026-06-09 12:28:31,938 - ERROR - Failed to validate LLM output against the Pydantic schema.
+Raw Response: {
+  "workforce_metrics": {
+      "total_employees": 31,
+      "total_projects": 10,
+      "total_locations": 6,
+      "employee_distribution": {
+         "Office": 21,
+         "Marol": 2,
+         "Delhi": 3,
+         "WFH": 1,
+         "Bangalore branch": 2,
+         "Airoli": 1,
+         "Unknown": 1
+      },
+      "project_status": {
+         "In Progress": 4,
+         "Done": 1,
+         "Closed": 1
+      },
+      "role_distribution": {
+         "Software Developer": 8,
+         "Tech Lead": 2,
+         "DevOps": 1,
+         "Gen AI Developer": 4,
+         "Product Manager": 1,
+         "Data Analysist": 1,
+         "Video Editor": 1,
+         "Data Engineer - Fresher": 1,
+         "Gen AI - Fresher": 1,
+         "Gen AI - Intern": 9,
+         "Machine learning - Intern": 1,
+         "Sr. Backend Developer": 1
+      }
+   }
+}
+Error details: 3 validation errors for WorkforceAnalysis
+overview
+  Field required [type=missing, input_value={'workforce_metrics': {'t...Backend Developer': 1}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+unallocated_employees_list
+  Field required [type=missing, input_value={'workforce_metrics': {'t...Backend Developer': 1}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+project_allocations
+  Field required [type=missing, input_value={'workforce_metrics': {'t...Backend Developer': 1}}}, input_type=dict]
+    For further information visit https://errors.pydantic.dev/2.13/v/missing
+2026-06-09 13:17:12,565 - ERROR - Validation Error
+Raw Response: {
+  "overview": {
+       "unique_employees": 31,
+       "total_project_allocations": 24,
+       "allocated_employees": 24,
+       "unallocated_employees": 7
+   },
+   "unallocated_employees_list": [
+       {
+           "name": "Siddesh Kale",
+           "current_role": "Software Developer",
+           "reporting_to": "Dhruv Gansinghani"
+       },
+       {
+           "name": "Nishant Patil",
+           "current_role": "Software Developer",
+           "reporting_to": "Dhruv Gansinghani"
+       },
+       {
+           "name": "Jigar Rambhiya",
+           "current_role": "Machine learning - Intern",
+           "reporting_to": "Rajvee Gala"
+       },
+       {
+           "name": "Praveen Kumar",
+           "current_role": "Gen AI - Fresher",
+           "reporting_to": "Samay Gada"
+       },
+       {
+           "name": "Chintan Limbad",
+           "current_role": "Data Engineer - Fresher",
+           "reporting_to": "Rajvee Gala"
+       },
+       {
+           "name": "Rajvee Gala",
+           "current_role": "Data Analysist",
+           "reporting_to": "Chintan Shah"
+       },
+       {
+           "name": "Samay Gada",
+           "current_role": "Tech Lead",
+           "reporting_to": "Chintan Shah"
+       }
+   ],
+   "project_allocations": [
+       {
+           "project_name": "Apollo Hospital",
+           "employee_count": 3,
+           "employee_names": [
+               "Mustafa Mohammed",
+               "Agam Shah",
+               "Chintan Limbad"
+           ]
+       },
+       {
+           "project_name": "Mahindra CFO",
+           "employee_count": 2,
+           "employee_names": [
+               "Dhruv Gansinghani",
+               "Arham Sangoi"
+           ]
+       },
+       {
+           "project_name": "Vaultify",
+           "employee_count": 3,
+           "employee_names": [
+               "Pratik Sawant",
+               "Sakshi Patil",
+               "Akshay Ahuja"
+           ]
+       },
+       {
+           "project_name": "Jindal Steel JARVIS",
+           "employee_count": 3,
+           "employee_names": [
+               "Bilal Sani",
+               "Jainam Nisar",
+               "Naveed Shaikh"
+           ]
+       },
+       {
+           "project_name": "IKS SRE",
+           "employee_count": 1,
+           "employee_names": [
+               "Rajvee Gala"
+           ]
+       },
+       {
+           "project_name": "Pocket Studio",
+           "employee_count": 2,
+           "employee_names": [
+               "Aiman Ansari",
+               "Wajid Jamadar"
+           ]
+       },
+       {
+           "project_name": "JM Finance",
+           "employee_count": 3,
+           "employee_names": [
+               "Osama Patel",
+               "Swaraj Baswad",
+               "Jagruti Shah"
+           ]
+       },
+       {
+           "project_name": "TUI",
+           "employee_count": 1,
+           "employee_names": [
+               "Ramesh Lodh"
+           ]
+       },
+       {
+           "project_name": "GenAI Learning Task",
+           "employee_count": 6,
+           "employee_names": [
+               "Aryan Gupta",
+               "Dhruv Solanki",
+               "Nishita Patel",
+               "Parth Gala",
+               "Krishank Daga",
+               "Ankit Shrivastav"
+           ]
+       },
+       {
+           "project_name": "E-Mail automation",
+           "employee_count": 2,
+           "employee_names": [
+               "Dhruv Bharwada",
+               "Harsh Mishra"
+           ]
+       }
+   ],
+   "relationship_logs": [
+       "Identified 31 unique employees across all projects and teams.",
+       "Allocated employees to their respective projects based on project team information.",
+       "Identified managers and protected them from the unallocated list as per Rule 2.",
+       "Grouped projects by name and aggregated employee counts and names for each project.",
+       "Logged unallocated employees who do not have a project assignment and are not managers."
+   ]
+}
+Error details: 'UnallocatedEmployee' object has no attribute 'reason'
