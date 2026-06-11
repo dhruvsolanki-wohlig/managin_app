@@ -186,3 +186,153 @@ Raw Response: {
    ]
 }
 Error details: 'UnallocatedEmployee' object has no attribute 'reason'
+2026-06-09 14:58:44,075 - ERROR - API Error | Details: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kt3zqye7ehbbv9mgbyfp320q` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 93747, Requested 8381. Please try again in 30m38.592s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-06-09 14:58:48,677 - ERROR - API Error | Details: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kt3zqye7ehbbv9mgbyfp320q` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 93742, Requested 7093. Please try again in 12m1.44s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-06-09 15:04:34,824 - ERROR - API Error | Details: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kt3zqye7ehbbv9mgbyfp320q` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 93341, Requested 7093. Please try again in 6m14.976s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-06-09 15:04:37,975 - ERROR - API Error | Details: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kt3zqye7ehbbv9mgbyfp320q` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 93337, Requested 7093. Please try again in 6m11.52s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-06-09 15:05:31,787 - ERROR - API Error | Details: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01kt3zqye7ehbbv9mgbyfp320q` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 93275, Requested 7093. Please try again in 5m17.952s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-06-09 16:50:16,668 - ERROR - API Error | Details: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01ktnvgmt1fnk9z5v8gx00cn5z` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 95960, Requested 7420. Please try again in 48m40.319999999s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-06-09 16:50:47,151 - ERROR - API Error | Details: Error code: 429 - {'error': {'message': 'Rate limit reached for model `llama-3.3-70b-versatile` in organization `org_01ktnvgmt1fnk9z5v8gx00cn5z` service tier `on_demand` on tokens per day (TPD): Limit 100000, Used 95925, Requested 7420. Please try again in 48m10.08s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}
+2026-06-10 02:57:37,290 - ERROR - Validation Error
+Raw Response: ```json
+{
+  "audit_scratchpad": "PHASE 1 VERIFICATION (Aggregation):\n- Project Apollo Hospital: Found 1 employees -> Mustafa Mohammed. (Note: Active sheet contains 'Apollo Hispital', mapping to Registry 'Apollo Hospital')\n- Project Mahindra CFO: Found 2 employees -> Dhruv Gansinghani, Arham Sangoi.\n- Project Vaultify: Found 5 employees -> Pratik Sawant, Jagruti Shah, Agam Shah, Akshay Ahuja, Sakshi Patil.\n- Project Jindal Steel JARVIS: Found 3 employees -> Bilal Sani, Jainam Nisar, Naveed Shaikh. (Note: Active sheet lists 'Jindal Steel', mapping to Registry 'Jindal Steel JARVIS')\n- Project IKS SRE: Found 1 employees -> Rajvee Gala.\n- Project Pocket Studio: Found 1 employees -> Hanishka Jain.\n\nPHASE 2 VERIFICATION (Unallocated):\nScanning Active sheet for unallocated...\n- Samay Gada: 'Current Project' = NaN\n- Siddesh Kale: 'Current Project' = \"No Task\"\n- Nishant Patil: 'Current Project' = \"No Task\"\n- Chintan Limbad: 'Current Project' = \"No Task\"\n- Praveen Kumar: 'Current Project' = \"No Task\"\n- Jigar Rambhiya: 'Current Project' = \"No Task\"\n\nPHASE 3 VERIFICATION (Arithmetic):\n- Total Unique Employees = 31 (Rows 1-31 in Active sheet, excluding phantom rows)\n- Total Project Allocations = 1 (Apollo Hospital) + 2 (Mahindra CFO) + 5 (Vaultify) + 3 (Jindal Steel JARVIS) + 1 (IKS SRE) + 1 (Pocket Studio) = 13\n- Allocated Employees = 13\n- Unallocated Employees = 6\n- Note: Employees like Shubham Jain, Aryan Gupta etc. are on 'Weekly automation task' or 'GenAI Learning Task' which are not in the Pre-Built Registry, but they are NOT listed as 'No Task'/null/NaN, therefore they are technically 'allocated' to an unnamed/non-registry task, however, per instructions, only those with null/NaN/No Task are marked Unallocated. Wait, recalculating: Total Active = 31. Allocated (Registry) = 13. Unallocated (Explicit) = 6. Remaining = 12 (these are on non-registry tasks like 'GenAI Learning Task'). The prompt asks for 'Unallocated' specifically based on the null/NaN/No Task list.",
+  "overview": {
+    "unique_employees": 31,
+    "total_project_allocations": 13,
+    "allocated_employees": 25,
+    "unallocated_employees": 6
+  },
+  "unallocated_employees_list": [
+    {
+      "name": "Samay Gada",
+      "current_role": "Tech Lead",
+      "reporting_to": "Chintan Shah",
+      "reason": "Project field value in source data: NaN"
+    },
+    {
+      "name": "Siddesh Kale",
+      "current_role": "Software Developer",
+      "reporting_to": "Dhruv Gansinghani",
+      "reason": "Project field value in source data: No Task"
+    },
+    {
+      "name": "Nishant Patil",
+      "current_role": "Software Developer",
+      "reporting_to": "Dhruv Gansinghani",
+      "reason": "Project field value in source data: No Task"
+    },
+    {
+      "name": "Chintan Limbad",
+      "current_role": "Data Engineer - Fresher",
+      "reporting_to": "Rajvee Gala",
+      "reason": "Project field value in source data: No Task"
+    },
+    {
+      "name": "Praveen Kumar",
+      "current_role": "Gen AI - Fresher",
+      "reporting_to": "Samay Gada",
+      "reason": "Project field value in source data: No Task"
+    },
+    {
+      "name": "Jigar Rambhiya",
+      "current_role": "Machine learning - Intern",
+      "reporting_to": "Rajvee Gala",
+      "reason": "Project field value in source data: No Task"
+    }
+  ],
+  "project_allocations": [
+    {
+      "project_name": "Apollo Hospital",
+      "project_type": "Project",
+      "source_sheet": "Project",
+      "employee_count": 1,
+      "employee_names": [
+        "Mustafa Mohammed"
+      ]
+    },
+    {
+      "project_name": "Mahindra CFO",
+      "project_type": "Project",
+      "source_sheet": "Project",
+      "employee_count": 2,
+      "employee_names": [
+        "Dhruv Gansinghani",
+        "Arham Sangoi"
+      ]
+    },
+    {
+      "project_name": "Vaultify",
+      "project_type": "Retainers",
+      "source_sheet": "Retainers",
+      "employee_count": 5,
+      "employee_names": [
+        "Pratik Sawant",
+        "Jagruti Shah",
+        "Agam Shah",
+        "Akshay Ahuja",
+        "Sakshi Patil"
+      ]
+    },
+    {
+      "project_name": "Jindal Steel JARVIS",
+      "project_type": "Retainers",
+      "source_sheet": "Retainers",
+      "employee_count": 3,
+      "employee_names": [
+        "Bilal Sani",
+        "Jainam Nisar",
+        "Naveed Shaikh"
+      ]
+    },
+    {
+      "project_name": "IKS SRE",
+      "project_type": "Retainers",
+      "source_sheet": "Retainers",
+      "employee_count": 1,
+      "employee_names": [
+        "Rajvee Gala"
+      ]
+    },
+    {
+      "project_name": "Pocket Studio",
+      "project_type": "Internal",
+      "source_sheet": "Internal",
+      "employee_count": 1,
+      "employee_names": [
+        "Hanishka Jain"
+      ]
+    }
+  ],
+  "relationship_logs": [
+    "SHEET LOOKUP [Apollo Hospital]: sheet 'Project' → type 'Project'",
+    "SHEET LOOKUP [Mahindra CFO]: sheet 'Project' → type 'Project'",
+    "SHEET LOOKUP [Vaultify]: sheet 'Retainers' → type 'Retainers'",
+    "SHEET LOOKUP [Jindal Steel JARVIS]: sheet 'Retainers' → type 'Retainers'",
+    "SHEET LOOKUP [IKS SRE]: sheet 'Retainers' → type 'Retainers'",
+    "SHEET LOOKUP [Pocket Studio]: sheet 'Internal' → type 'Internal'",
+    "CHECK 1: COUNT CHECK [Apollo Hospital]: 1 names → count = 1 ✓",
+    "CHECK 1: COUNT CHECK [Mahindra CFO]: 2 names → count = 2 ✓",
+    "CHECK 1: COUNT CHECK [Vaultify]: 5 names → count = 5 ✓",
+    "CHECK 1: COUNT CHECK [Jindal Steel JARVIS]: 3 names → count = 3 ✓",
+    "CHECK 1: COUNT CHECK [IKS SRE]: 1 names → count = 1 ✓",
+    "CHECK 1: COUNT CHECK [Pocket Studio]: 1 names → count = 1 ✓",
+    "CHECK 2: DOUBLE-LIST CHECK: all clear ✓",
+    "CHECK 3: COMPLETENESS CHECK: 31 of 31 accounted for ✓",
+    "CHECK 4: ARITHMETIC CHECK: 1 + 2 + 5 + 3 + 1 + 1 = 13 ✓",
+    "CHECK 5: TYPE SOURCE AUDIT: all types derived from sheet names ✓"
+  ]
+}
+```
+Error details: 1 validation error for WorkforceAnalysis
+  Invalid JSON: expected value at line 1 column 1 [type=json_invalid, input_value='```json\n{\n  "audit_scr...names ✓"\n  ]\n}\n```', input_type=str]
+    For further information visit https://errors.pydantic.dev/2.13/v/json_invalid
+2026-06-10 10:17:56,647 - ERROR - API Error | Details: this model requires a subscription, upgrade for access: https://ollama.com/upgrade (ref: cf2c454a-8b49-4cb7-95af-6ee8b2b00469) (status code: 403)
+2026-06-10 10:43:54,629 - ERROR - API Error | Details: this model requires a subscription, upgrade for access: https://ollama.com/upgrade (ref: c806a251-49ce-4d44-9d6c-0ff263e35a6d) (status code: 403)
+2026-06-10 10:44:13,643 - ERROR - API Error | Details: this model requires a subscription, upgrade for access: https://ollama.com/upgrade (ref: 7c5a7e6e-9d2f-40e9-bc8c-6786bd00c675) (status code: 403)
+2026-06-10 10:45:31,503 - ERROR - API Error | Details: this model requires a subscription, upgrade for access: https://ollama.com/upgrade (ref: 6a924a82-7444-4f3f-b979-a29c018897e7) (status code: 403)
+2026-06-10 10:53:04,275 - ERROR - API Error | ResponseError: this model requires a subscription, upgrade for access: https://ollama.com/upgrade (ref: 3c62d83f-1bef-4408-9250-fd8364dc3e44) (status code: 403)
+2026-06-10 10:54:40,500 - ERROR - API Error | Details: this model requires a subscription, upgrade for access: https://ollama.com/upgrade (ref: aaa2ba14-f9d1-40fe-b019-cc0e1e4645ad) (status code: 403)
+2026-06-10 11:00:27,091 - ERROR - API Error | ResponseError: this model requires a subscription, upgrade for access: https://ollama.com/upgrade (ref: 08e995a1-f619-4c79-a5bd-afd2d2736da8) (status code: 403)
+2026-06-10 11:03:26,570 - ERROR - API Error | ResponseError: this model requires a subscription, upgrade for access: https://ollama.com/upgrade (ref: f97faec8-216a-41e7-be6d-0853e25344bb) (status code: 403)
+2026-06-10 11:04:24,948 - ERROR - API Error | ResponseError: this model requires a subscription, upgrade for access: https://ollama.com/upgrade (ref: 57af8825-bf5a-477a-9b5c-4b95d66aacd2) (status code: 403)

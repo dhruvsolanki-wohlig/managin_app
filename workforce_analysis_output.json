@@ -1,167 +1,255 @@
 {
-    "overview": {
-        "unique_employees": 31,
-        "total_project_allocations": 28,
-        "allocated_employees": 24,
-        "unallocated_employees": 7
+  "step_by_step_reasoning": {
+    "step_1_extraction_and_role_filtering": "Extracted all employees from the 'Active' sheet. Included all roles, specifically ensuring 'Interns' (Shubham Jain, Shubham Satpute, Aryan Gupta, Dhruv Solanki, Nishita Patel, Dhruv Bharwada, Harsh Mishra, Akshay Ahuja, Sakshi Patil, Jigar Rambhiya, Krishank Daga) and 'Tech Leads' (Samay Gada, Bilal Sani) are present. Total deduplicated master list count: 31.",
+    "step_2_ghosts_and_typos": "Resolved 'Apollo Hispital' to 'Apollo Hospital'. Resolved empty rows in Active sheet: Row after Mustafa Mohammed assigned to Mustafa Mohammed (Jindal Steel); Row after Agam Shah assigned to Agam Shah (Apollo Hospital). Ghost employees identified in project sheets: 'Aiman Ansari' and 'Wajid Jamadar' (found in Exit sheet/Internal project but not in Active master list) were discarded.",
+    "step_3_status_filtering": "Excluded 'Apollo Hospital' (Status: Done) from active projects. Excluded 'Pocket Studio' (Status: Closed) from active internal tasks. These are moved to completed/closed lists.",
+    "step_4_build_active_allocations": "Constructed active lists: Projects (Mahindra CFO), Retainers (Vaultify, Jindal Steel, IKS SRE, JM Finance, TUI), and Internal (Weekly Automation Task, E-mail Automation). Unified these into the active_projects_table.",
+    "step_5_build_unallocated": "Identified employees with 'No Task' or empty projects: Siddesh Kale, Nishant Patil, Chintan Limbad, Praveen Kumar, Jigar Rambhiya. Samay Gada (Tech Lead) was identified as having no project but was EXCLUDED from this list per the critical rule.",
+    "step_6_multi_allocation_cross_check": "Cross-referenced all active lists. Mustafa Mohammed appears in both Retainers (Jindal Steel) and the (now excluded) Apollo Hospital project, but since Apollo is 'Done', he is only active in Jindal Steel. Agam Shah appears in Retainers (Vaultify) and (now excluded) Apollo Hospital. No employees are currently allocated to more than one ACTIVE project/retainer/internal task. Total multi-allocated: 0.",
+    "step_7_calculate_totals": "Total Filtered Employees: 31. Total Unallocated: 5. Total Multi-allocated: 0. Total Active Projects: 8 (1 Project + 5 Retainers + 2 Internal). Arithmetic: 31 total - 5 unallocated = 26 allocated (though some may be in excluded projects)."
+  },
+  "active_employees_filtered_list": [
+    "Pratik Sawant",
+    "Osama Patel",
+    "Swaraj Baswad",
+    "Samay Gada",
+    "Bilal Sani",
+    "Ramesh Lodh",
+    "Jainam Nisar",
+    "Dhruv Gansinghani",
+    "Naveed Shaikh",
+    "Jagruti Shah",
+    "Mustafa Mohammed",
+    "Arham Sangoi",
+    "Hanishka Jain",
+    "Agam Shah",
+    "Siddesh Kale",
+    "Nishant Patil",
+    "Rajvee Gala",
+    "Shubham Jain",
+    "Shubham Satpute",
+    "Chintan Limbad",
+    "Praveen Kumar",
+    "Aryan Gupta",
+    "Dhruv Solanki",
+    "Nishita Patel",
+    "Dhruv Bharwada",
+    "Harsh Mishra",
+    "Akshay Ahuja",
+    "Sakshi Patil",
+    "Jigar Rambhiya",
+    "Parth Gala",
+    "Krishank Daga"
+  ],
+  "unallocated_employees": [
+    {
+      "name": "Siddesh Kale",
+      "current_role": "Software Developer",
+      "reporting_to": "Dhruv Gansinghani"
     },
-    "unallocated_employees_list": [
-        {
-            "name": "Samay Gada",
-            "current_role": "Tech Lead",
-            "reporting_to": "Chintan Shah",
-            "reason": "Project field value in source data: null"
-        },
-        {
-            "name": "Siddesh Kale",
-            "current_role": "Software Developer",
-            "reporting_to": "Dhruv Gansinghani",
-            "reason": "Project field value in source data: No Task"
-        },
-        {
-            "name": "Nishant Patil",
-            "current_role": "Software Developer",
-            "reporting_to": "Dhruv Gansinghani",
-            "reason": "Project field value in source data: No Task"
-        },
-        {
-            "name": "Chintan Limbad",
-            "current_role": "Data Engineer - Fresher",
-            "reporting_to": "Rajvee Gala",
-            "reason": "Project field value in source data: No Task"
-        },
-        {
-            "name": "Praveen Kumar",
-            "current_role": "Gen AI - Fresher",
-            "reporting_to": "Samay Gada",
-            "reason": "Project field value in source data: No Task"
-        },
-        {
-            "name": "Jigar Rambhiya",
-            "current_role": "Machine learning - Intern",
-            "reporting_to": "Rajvee Gala",
-            "reason": "Project field value in source data: No Task"
-        },
-        {
-            "name": "Rajvee Gala",
-            "current_role": "Data Analysist",
-            "reporting_to": "Chintan Shah",
-            "reason": "Project field value in source data: IKS SRE"
-        }
+    {
+      "name": "Nishant Patil",
+      "current_role": "Software Developer",
+      "reporting_to": "Dhruv Gansinghani"
+    },
+    {
+      "name": "Chintan Limbad",
+      "current_role": "Data Engineer - Fresher",
+      "reporting_to": "Rajvee Gala"
+    },
+    {
+      "name": "Praveen Kumar",
+      "current_role": "Gen AI - Fresher",
+      "reporting_to": "Samay Gada"
+    },
+    {
+      "name": "Jigar Rambhiya",
+      "current_role": "Machine learning - Intern",
+      "reporting_to": "Rajvee Gala"
+    }
+  ],
+  "project_allocations": {
+    "projects": [
+      {
+        "project_name": "Mahindra CFO",
+        "employee_count": 2,
+        "employees": [
+          "Dhruv Gansinghani",
+          "Arham Sangoi"
+        ]
+      }
     ],
-    "project_allocations": [
-        {
-            "project_name": "Apollo Hospital",
-            "employee_count": 1,
-            "employee_names": [
-                "Mustafa Mohammed"
-            ]
-        },
-        {
-            "project_name": "Jindal Steel",
-            "employee_count": 3,
-            "employee_names": [
-                "Bilal Sani",
-                "Jainam Nisar",
-                "Naveed Shaikh"
-            ]
-        },
-        {
-            "project_name": "JM Finance",
-            "employee_count": 2,
-            "employee_names": [
-                "Osama Patel",
-                "Swaraj Baswad"
-            ]
-        },
-        {
-            "project_name": "Mahindra CFO",
-            "employee_count": 2,
-            "employee_names": [
-                "Dhruv Gansinghani",
-                "Arham Sangoi"
-            ]
-        },
-        {
-            "project_name": "Pocket Studio",
-            "employee_count": 1,
-            "employee_names": [
-                "Hanishka Jain"
-            ]
-        },
-        {
-            "project_name": "TUI",
-            "employee_count": 1,
-            "employee_names": [
-                "Ramesh Lodh"
-            ]
-        },
-        {
-            "project_name": "Vaulty",
-            "employee_count": 3,
-            "employee_names": [
-                "Pratik Sawant",
-                "Jagruti Shah",
-                "Agam Shah"
-            ]
-        },
-        {
-            "project_name": "Weekly automation task",
-            "employee_count": 3,
-            "employee_names": [
-                "Shubham Jain",
-                "Shubham Satpute",
-                "Parth Gala"
-            ]
-        },
-        {
-            "project_name": "GenAI Learning Task",
-            "employee_count": 6,
-            "employee_names": [
-                "Aryan Gupta",
-                "Dhruv Solanki",
-                "Nishita Patel",
-                "Krishank Daga",
-                "Dhruv Bharwada",
-                "Harsh Mishra"
-            ]
-        },
-        {
-            "project_name": "E-Mail automation",
-            "employee_count": 2,
-            "employee_names": [
-                "Dhruv Bharwada",
-                "Harsh Mishra"
-            ]
-        },
-        {
-            "project_name": "Vaultify",
-            "employee_count": 3,
-            "employee_names": [
-                "Akshay Ahuja",
-                "Sakshi Patil",
-                "Jagruti Shah"
-            ]
-        }
+    "retainers": [
+      {
+        "project_name": "Vaultify",
+        "employee_count": 5,
+        "employees": [
+          "Pratik Sawant",
+          "Sakshi Patil",
+          "Akshay Ahuja",
+          "Agam Shah",
+          "Jagruti Shah"
+        ]
+      },
+      {
+        "project_name": "Jindal Steel",
+        "employee_count": 4,
+        "employees": [
+          "Bilal Sani",
+          "Jainam Nisar",
+          "Naveed Shaikh",
+          "Mustafa Mohammed"
+        ]
+      },
+      {
+        "project_name": "IKS SRE",
+        "employee_count": 1,
+        "employees": [
+          "Rajvee Gala"
+        ]
+      },
+      {
+        "project_name": "JM Finance",
+        "employee_count": 2,
+        "employees": [
+          "Osama Patel",
+          "Swaraj Baswad"
+        ]
+      },
+      {
+        "project_name": "TUI",
+        "employee_count": 1,
+        "employees": [
+          "Ramesh Lodh"
+        ]
+      }
     ],
-    "relationship_logs": [
-        "Project 'Apollo Hospital': 1 employees — Mustafa Mohammed",
-        "Project 'Jindal Steel': 3 employees — Bilal Sani, Jainam Nisar, Naveed Shaikh",
-        "Project 'JM Finance': 2 employees — Osama Patel, Swaraj Baswad",
-        "Project 'Mahindra CFO': 2 employees — Dhruv Gansinghani, Arham Sangoi",
-        "Project 'Pocket Studio': 1 employees — Hanishka Jain",
-        "Project 'TUI': 1 employees — Ramesh Lodh",
-        "Project 'Vaulty': 3 employees — Pratik Sawant, Jagruti Shah, Agam Shah",
-        "Project 'Weekly automation task': 3 employees — Shubham Jain, Shubham Satpute, Parth Gala",
-        "Project 'GenAI Learning Task': 6 employees — Aryan Gupta, Dhruv Solanki, Nishita Patel, Krishank Daga, Dhruv Bharwada, Harsh Mishra",
-        "Project 'E-Mail automation': 2 employees — Dhruv Bharwada, Harsh Mishra",
-        "Project 'Vaultify': 3 employees — Akshay Ahuja, Sakshi Patil, Jagruti Shah",
-        "Unallocated 'Samay Gada': project field was null",
-        "Unallocated 'Siddesh Kale': project field was No Task",
-        "Unallocated 'Nishant Patil': project field was No Task",
-        "Unallocated 'Chintan Limbad': project field was No Task",
-        "Unallocated 'Praveen Kumar': project field was No Task",
-        "Unallocated 'Jigar Rambhiya': project field was No Task",
-        "Unallocated 'Rajvee Gala': project field was IKS SRE"
+    "internal": [
+      {
+        "project_name": "Weekly Automation Task",
+        "employee_count": 2,
+        "employees": [
+          "Shubham Jain",
+          "Shubham Satpute"
+        ]
+      },
+      {
+        "project_name": "E-mail Automation",
+        "employee_count": 2,
+        "employees": [
+          "Harsh Mishra",
+          "Dhruv Bharwada"
+        ]
+      }
     ]
+  },
+  "active_projects_table": [
+    {
+      "project_name": "Mahindra CFO",
+      "project_type": "Project",
+      "status": "In Progress",
+      "employee_count": 2,
+      "employees": [
+        "Dhruv Gansinghani",
+        "Arham Sangoi"
+      ]
+    },
+    {
+      "project_name": "Vaultify",
+      "project_type": "Retainer",
+      "status": "In Progress",
+      "employee_count": 5,
+      "employees": [
+        "Pratik Sawant",
+        "Sakshi Patil",
+        "Akshay Ahuja",
+        "Agam Shah",
+        "Jagruti Shah"
+      ]
+    },
+    {
+      "project_name": "Jindal Steel",
+      "project_type": "Retainer",
+      "status": "In Progress",
+      "employee_count": 4,
+      "employees": [
+        "Bilal Sani",
+        "Jainam Nisar",
+        "Naveed Shaikh",
+        "Mustafa Mohammed"
+      ]
+    },
+    {
+      "project_name": "IKS SRE",
+      "project_type": "Retainer",
+      "status": "In Progress",
+      "employee_count": 1,
+      "employees": [
+        "Rajvee Gala"
+      ]
+    },
+    {
+      "project_name": "JM Finance",
+      "project_type": "Retainer",
+      "status": "In Progress",
+      "employee_count": 2,
+      "employees": [
+        "Osama Patel",
+        "Swaraj Baswad"
+      ]
+    },
+    {
+      "project_name": "TUI",
+      "project_type": "Retainer",
+      "status": "In Progress",
+      "employee_count": 1,
+      "employees": [
+        "Ramesh Lodh"
+      ]
+    },
+    {
+      "project_name": "Weekly Automation Task",
+      "project_type": "Internal",
+      "status": "Active",
+      "employee_count": 2,
+      "employees": [
+        "Shubham Jain",
+        "Shubham Satpute"
+      ]
+    },
+    {
+      "project_name": "E-mail Automation",
+      "project_type": "Internal",
+      "status": "Active",
+      "employee_count": 2,
+      "employees": [
+        "Harsh Mishra",
+        "Dhruv Bharwada"
+      ]
+    }
+  ],
+  "workforce_overview": {
+    "total_filtered_employees": 31,
+    "total_unallocated_employees": 5,
+    "total_multi_allocated_employees": 0,
+    "multi_allocated_names": [],
+    "total_active_projects": 8,
+    "total_project_type_employees": 2,
+    "total_retainer_type_employees": 13,
+    "total_internal_type_employees": 4,
+    "completed_projects_count": 1,
+    "completed_project_names": [
+      "Apollo Hospital"
+    ],
+    "closed_projects_count": 1,
+    "closed_project_names": [
+      "Pocket Studio"
+    ]
+  },
+  "audit_logs": [
+    "ROLE FILTER: Excluded Samay Gada from unallocated \u2014 role is Tech Lead.",
+    "TYPO RESOLUTION: 'Apollo Hispital' corrected to 'Apollo Hospital'.",
+    "GHOST REMOVAL: Discarded Aiman Ansari and Wajid Jamadar from Internal project as they are not in Active Employee list.",
+    "STATUS FILTER: Excluded 'Apollo Hospital' (Done) and 'Pocket Studio' (Closed) from active allocations."
+  ]
 }

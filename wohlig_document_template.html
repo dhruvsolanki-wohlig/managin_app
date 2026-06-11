@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wohlig Document Template</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    /* ─── BRAND TOKENS ──────────────────────────────────────────── */
+    :root {
+      --blue-primary:   #1A8BD4;   /* Wohlig brand blue – headings, labels */
+      --blue-dark:      #0D6EAE;   /* Darker accent */
+      --text-body:      #1A1A2E;   /* Near-black body copy */
+      --text-secondary: #6B7280;   /* Captions, subtitles, meta */
+      --text-label:     #111827;   /* Bold meta labels */
+      --border:         #E5E7EB;   /* Table & divider borders */
+      --bg-th:          #F3F4F6;   /* Table header background */
+      --bg-page:        #E8EAF0;   /* Browser canvas behind pages */
+      --page-width:     794px;     /* ~A4 at 96 dpi */
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--text-body);
+      background: var(--bg-page);
+      padding: 40px 20px 60px;
+    }
+
+    /* ─── PAGE SHELL ────────────────────────────────────────────── */
+    .page {
+      background: #fff;
+      width: var(--page-width);
+      min-height: 1122px;       /* A4 height at 96 dpi */
+      margin: 0 auto 48px;
+      padding: 56px 64px 64px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      page-break-after: always;
+      position: relative;
+    }
+
+    /* ─── SHARED HEADER (all pages except cover) ────────────────── */
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1.5px solid var(--blue-primary);
+      padding-bottom: 12px;
+      margin-bottom: 36px;
+    }
+    .page-header .wohlig-wordmark {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--blue-primary);
+      letter-spacing: -0.3px;
+    }
+    .page-header .wohlig-wordmark span {
+      display: inline-block;
+      width: 14px; height: 14px;
+      background: var(--blue-primary);
+      border-radius: 50%;
+      margin: 0 1px;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+    .page-header .doc-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      text-align: right;
+    }
+
+    /* ─── SHARED FOOTER ─────────────────────────────────────────── */
+    .page-footer {
+      position: absolute;
+      bottom: 28px;
+      left: 64px;
+      right: 64px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 0.5px solid var(--border);
+      padding-top: 10px;
+    }
+    .page-footer .footer-left {
+      font-size: 10px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    .page-footer .footer-right {
+      font-size: 10px;
+      color: var(--text-secondary);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       COVER PAGE
+    ════════════════════════════════════════════════════════════ */
+    .page.cover {
+      padding: 48px 64px 56px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cover-logos {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    /* Wohlig logo mock – replace with <img src="wohlig_logo.svg"> */
+    .logo-wohlig {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text-body);
+      letter-spacing: -0.5px;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .logo-wohlig .dot {
+      display: inline-block;
+      width: 18px; height: 18px;
+      background: var(--blue-primary);
+      border-radius: 50%;
+      margin: 0 1px;
+    }
+
+    /* Partner logo slot – replace with <img src="partner_logo.svg"> */
+    .logo-partner {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 6px;
+    }
+    .logo-partner .partner-icon {
+      width: 20px; height: 20px;
+      background: linear-gradient(135deg, #4285F4 25%, #34A853 25% 50%, #FBBC05 50% 75%, #EA4335 75%);
+      border-radius: 50%;
+    }
+
+    .cover-confidential {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue-primary);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .cover-tagline {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 52px;
+    }
+
+    .cover-title-block {
+      flex: 1;
+    }
+    .cover-title {
+      font-size: 38px;
+      font-weight: 700;
+      color: var(--blue-primary);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+    .cover-subtitle {
+      font-size: 16px;
+      color: var(--text-secondary);
+      font-weight: 400;
+      max-width: 500px;
+      line-height: 1.5;
+    }
+
+    .cover-meta {
+      margin-top: auto;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .meta-row {
+      display: flex;
+      gap: 8px;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .meta-row .meta-key {
+      font-weight: 700;
+      color: var(--text-label);
+      min-width: 140px;
+    }
+    .meta-row .meta-val {
+      color: var(--text-body);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       INDEX / TABLE OF CONTENTS
+    ════════════════════════════════════════════════════════════ */
+    .toc-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-body);
+      margin-bottom: 28px;
+      padding-bottom: 10px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .toc-list {
+      list-style: none;
+    }
+    .toc-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 7px 0;
+      font-size: 14px;
+      border-bottom: 0.5px solid var(--border);
+      gap: 8px;
+    }
+    .toc-list li:last-child { border-bottom: none; }
+    .toc-list .toc-section {
+      font-weight: 600;
+      color: var(--text-body);
+    }
+    .toc-list .toc-sub {
+      font-weight: 400;
+      color: var(--text-body);
+      padding-left: 20px;
+    }
+    .toc-list .toc-dots {
+      flex: 1;
+      border-bottom: 1px dotted var(--border);
+      margin: 0 8px;
+      height: 1px;
+      align-self: center;
+    }
+    .toc-list .toc-page {
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       CONTENT PAGES — TYPOGRAPHY
+    ════════════════════════════════════════════════════════════ */
+
+    /* Section heading – blue, large */
+    h2.section {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--blue-primary);
+      margin-top: 36px;
+      margin-bottom: 16px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--blue-primary);
+      letter-spacing: -0.2px;
+    }
+    h2.section:first-of-type { margin-top: 0; }
+
+    /* Sub-section heading – smaller blue */
+    h3.subsection {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--blue-primary);
+      margin-top: 28px;
+      margin-bottom: 10px;
+    }
+
+    /* Body paragraph */
+    p.body {
+      font-size: 14px;
+      color: var(--text-body);
+      line-height: 1.85;
+      margin-bottom: 14px;
+      text-align: justify;
+    }
+
+    /* Inline bold labels used in body text */
+    p.body strong {
+      font-weight: 600;
+      color: var(--text-label);
+    }
+
+    /* Bullet & numbered lists */
+    ul.doc-list, ol.doc-list {
+      padding-left: 22px;
+      margin-bottom: 14px;
+    }
+    ul.doc-list li, ol.doc-list li {
+      font-size: 14px;
+      color: var(--text-body);
+      line-height: 1.8;
+      margin-bottom: 4px;
+    }
+    ul.doc-list li::marker { color: var(--blue-primary); }
+
+    /* Callout / highlight block */
+    .callout {
+      background: #EEF6FD;
+      border-left: 3px solid var(--blue-primary);
+      padding: 14px 18px;
+      border-radius: 0 6px 6px 0;
+      margin: 20px 0;
+      font-size: 13.5px;
+      color: var(--text-body);
+      line-height: 1.7;
+    }
+    .callout strong {
+      color: var(--blue-dark);
+      font-weight: 600;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+       TABLES
+    ════════════════════════════════════════════════════════════ */
+    .doc-table-wrap {
+      margin: 20px 0 24px;
+      overflow-x: auto;
+    }
+    table.doc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      border: 1px solid var(--border);
+    }
+    table.doc-table thead tr {
+      background: var(--bg-th);
+    }
+    table.doc-table th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--text-label);
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      letter-spacing: 0.2px;
+    }
+    table.doc-table td {
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      color: var(--text-body);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    table.doc-table tbody tr:nth-child(even) td {
+      background: #FAFAFA;
+    }
+
+    /* ─── PRINT STYLES ──────────────────────────────────────────── */
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        page-break-after: always;
+        min-height: auto;
+        width: 100%;
+        padding: 20mm 22mm 24mm;
+      }
+      .page-footer { position: fixed; bottom: 10mm; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  PAGE 1 — COVER                                             ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="page cover">
+
+  <!-- Logo bar: Wohlig (left) + Partner logo (right) -->
+  <div class="cover-logos">
+    <!-- REPLACE with <img src="wohlig_logo.svg" alt="Wohlig" height="36"> -->
+    <div class="logo-wohlig">
+      w<span class="dot"></span>hlig
+    </div>
+    <!-- REPLACE with <img src="partner_logo.svg" alt="Partner Name" height="36">
+         or remove the entire .logo-partner div if there's no co-branding -->
+    <div class="logo-partner">
+      <div class="partner-icon"></div>
+      Google Cloud
+    </div>
+  </div>
+
+  <!-- Confidential label -->
+  <p class="cover-confidential">Confidential + Proprietary</p>
+  <p class="cover-tagline">Customer specific information, approach &amp; effort estimation</p>
+
+  <!-- Main title block -->
+  <div class="cover-title-block">
+    <!-- EDIT: Main document title -->
+    <h1 class="cover-title">Document Title Goes Here</h1>
+    <!-- EDIT: One-line subtitle/scope description -->
+    <p class="cover-subtitle">A brief description of what this document covers and who it is for.</p>
+  </div>
+
+  <!-- Metadata block -->
+  <div class="cover-meta">
+    <!-- EDIT each meta-val -->
+    <div class="meta-row">
+      <span class="meta-key">Project:</span>
+      <span class="meta-val">Project Name (Platform / Technology)</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Prepared By:</span>
+      <span class="meta-val">Wohlig Transformations Pvt. Ltd.</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Document Type:</span>
+      <span class="meta-val">Solution Architecture</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Version:</span>
+      <span class="meta-val">1.0</span>
+    </div>
+    <div class="meta-row">
+      <span class="meta-key">Date:</span>
+      <span class="meta-val">June 2026</span>
+    </div>
+  </div>
+
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  PAGE 2 — INDEX / TABLE OF CONTENTS                        ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="page">
+
+  <div class="page-header">
+    <div class="logo-wohlig" style="font-size:15px;">w<span class="dot" style="width:11px;height:11px;"></span>hlig</div>
+    <div class="doc-label">Document Title Goes Here<br>Confidential + Proprietary</div>
+  </div>
+
+  <h2 class="toc-title">INDEX</h2>
+
+  <!-- EDIT: update section names and page numbers -->
+  <ol class="toc-list">
+    <li>
+      <span class="toc-section">1. Problem Statement</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">3</span>
+    </li>
+    <li>
+      <span class="toc-section">2. Guiding Principles</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">4</span>
+    </li>
+    <li>
+      <span class="toc-sub">2.1 Principle One</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">4</span>
+    </li>
+    <li>
+      <span class="toc-sub">2.2 Principle Two</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">4</span>
+    </li>
+    <li>
+      <span class="toc-section">3. Solution Architecture</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">5</span>
+    </li>
+    <li>
+      <span class="toc-sub">3.1 Layer 1: Subsystem Name</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">5</span>
+    </li>
+    <li>
+      <span class="toc-sub">3.2 Layer 2: Subsystem Name</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">6</span>
+    </li>
+    <li>
+      <span class="toc-section">4. Technology Stack</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">7</span>
+    </li>
+    <li>
+      <span class="toc-section">5. Component Details</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">9</span>
+    </li>
+    <li>
+      <span class="toc-section">6. Effort Estimation</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">11</span>
+    </li>
+    <li>
+      <span class="toc-section">7. Repository Layout</span>
+      <span class="toc-dots"></span>
+      <span class="toc-page">13</span>
+    </li>
+  </ol>
+
+  <div class="page-footer">
+    <span class="footer-left">Confidential + Proprietary — Wohlig Transformations Pvt. Ltd.</span>
+    <span class="footer-right">Page 2</span>
+  </div>
+
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  PAGE 3 — CONTENT PAGE (Problem Statement example)         ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="page">
+
+  <div class="page-header">
+    <div class="logo-wohlig" style="font-size:15px;">w<span class="dot" style="width:11px;height:11px;"></span>hlig</div>
+    <div class="doc-label">Document Title Goes Here<br>Confidential + Proprietary</div>
+  </div>
+
+  <!-- ── SECTION HEADING ────────────────────────────────────────── -->
+  <h2 class="section">Problem Statement</h2>
+
+  <!-- ── BODY PARAGRAPHS ───────────────────────────────────────── -->
+  <p class="body">
+    [Application / system name] operates in [domain]. It depends heavily on [key dependency 1],
+    [key dependency 2], and [key dependency 3]. Defects in these flows carry [consequence type]
+    consequences.
+  </p>
+  <p class="body">
+    Traditional setups for this application suffer from three recurring problems.
+    First, [problem one description]. Second, [problem two description]. Third, [problem three description].
+  </p>
+  <p class="body">
+    This document defines a solution that addresses all of these concerns. It consolidates
+    [component A], [component B], and [component C] into one unified approach.
+  </p>
+
+  <!-- ── CALLOUT BLOCK ─────────────────────────────────────────── -->
+  <div class="callout">
+    <strong>Note:</strong> A companion document, [Companion Document Name], describes how
+    [related system] is reused in [related context]. The two documents share a single source of truth.
+  </div>
+
+  <!-- ── SECOND SECTION ────────────────────────────────────────── -->
+  <h2 class="section">Guiding Principles</h2>
+
+  <p class="body">
+    The framework is built on four principles that shaped every design decision in this document.
+  </p>
+
+  <!-- ── SUBSECTION ────────────────────────────────────────────── -->
+  <h3 class="subsection">Principle One — Title</h3>
+  <p class="body">
+    Describe the first guiding principle in one or two sentences. Explain why it was adopted
+    and what it prevents. Tie it to a concrete trade-off where possible.
+  </p>
+
+  <h3 class="subsection">Principle Two — Title</h3>
+  <p class="body">
+    Describe the second guiding principle. Keep each principle tight: one core idea, one key benefit.
+    Avoid restating principles that belong in the Problem Statement above.
+  </p>
+
+  <h3 class="subsection">Principle Three — Title</h3>
+  <p class="body">
+    Describe the third guiding principle. If it mandates a specific tool or approach,
+    name the tool here and defer the detailed justification to the Technology Stack section.
+  </p>
+
+  <h3 class="subsection">Principle Four — Title</h3>
+  <p class="body">
+    Describe the fourth principle. If the framework has fewer than four, remove this block;
+    if it has more, duplicate a subsection heading and body pair.
+  </p>
+
+  <div class="page-footer">
+    <span class="footer-left">Confidential + Proprietary — Wohlig Transformations Pvt. Ltd.</span>
+    <span class="footer-right">Page 3</span>
+  </div>
+
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  PAGE 4 — CONTENT PAGE (Technology Stack table example)    ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="page">
+
+  <div class="page-header">
+    <div class="logo-wohlig" style="font-size:15px;">w<span class="dot" style="width:11px;height:11px;"></span>hlig</div>
+    <div class="doc-label">Document Title Goes Here<br>Confidential + Proprietary</div>
+  </div>
+
+  <h2 class="section">Technology Stack</h2>
+
+  <p class="body">
+    The following table maps each concern to the finalised tool and the layer responsible for it.
+    The stack favours open-source tools for the core, with selective use of managed services
+    where they offer clear acceleration.
+  </p>
+
+  <!-- ── TABLE ──────────────────────────────────────────────────── -->
+  <div class="doc-table-wrap">
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th style="width:26%">Concern</th>
+          <th style="width:24%">Tool</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Component / Layer 1</strong></td>
+          <td>Tool Name</td>
+          <td>Short description of why this tool and what it covers in this context.</td>
+        </tr>
+        <tr>
+          <td><strong>Component / Layer 2</strong></td>
+          <td>Tool Name</td>
+          <td>Short description of why this tool and what it covers in this context.</td>
+        </tr>
+        <tr>
+          <td><strong>Component / Layer 3</strong></td>
+          <td>Tool Name</td>
+          <td>Short description of why this tool and what it covers in this context.</td>
+        </tr>
+        <tr>
+          <td><strong>Orchestration</strong></td>
+          <td>Tool Name</td>
+          <td>Authoring, execution, triage, and lifecycle coordination.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── SUBSECTION with list ──────────────────────────────────── -->
+  <h3 class="subsection">Why [Primary Tool] Was Selected</h3>
+  <p class="body">
+    [Tool Name] was selected over alternatives for three reasons specific to this application.
+  </p>
+  <ul class="doc-list">
+    <li>
+      <strong>Native coverage:</strong> it automates [specific behaviour], which is central to
+      [system name] and cannot be handled by conventional tooling.
+    </li>
+    <li>
+      <strong>Language alignment:</strong> it runs inside the [runtime name] runtime, sharing
+      fixtures and mocks with the other layers in the stack.
+    </li>
+    <li>
+      <strong>Reliability:</strong> it uses [assertion method] rather than pixel comparison, which
+      produces more reliable checks for [domain-specific correctness concern].
+    </li>
+  </ul>
+
+  <p class="body">
+    Alternatives that rely on a separate specification language were rejected because they split
+    the toolchain and offer weaker native dialog coverage, which is unacceptable for
+    security-sensitive applications.
+  </p>
+
+  <!-- ── SECOND TABLE (CI Trigger plan example) ───────────────── -->
+  <h2 class="section">Continuous Integration and Delivery</h2>
+
+  <p class="body">
+    The framework runs the appropriate subset of the test matrix at each trigger point. The plan
+    below balances fast feedback for developers against thorough coverage before release.
+  </p>
+
+  <div class="doc-table-wrap">
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th style="width:24%">Trigger</th>
+          <th style="width:38%">Tasks / Suites Run</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>On pull request</strong></td>
+          <td>[Suite A], [Suite B]</td>
+          <td>Merge gate with fast feedback and triage summary.</td>
+        </tr>
+        <tr>
+          <td><strong>Nightly</strong></td>
+          <td>Full [Suite C] plus full device matrix</td>
+          <td>Thorough coverage and load characterisation.</td>
+        </tr>
+        <tr>
+          <td><strong>On release tag</strong></td>
+          <td>[Record pipeline] across all flows</td>
+          <td>Regenerate artefacts from current passing flows.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-left">Confidential + Proprietary — Wohlig Transformations Pvt. Ltd.</span>
+    <span class="footer-right">Page 4</span>
+  </div>
+
+</section>
+
+
+<!-- ╔══════════════════════════════════════════════════════════════╗
+     ║  PAGE 5 — CONTENT PAGE (Effort Estimation table example)   ║
+     ╚══════════════════════════════════════════════════════════════╝ -->
+<section class="page">
+
+  <div class="page-header">
+    <div class="logo-wohlig" style="font-size:15px;">w<span class="dot" style="width:11px;height:11px;"></span>hlig</div>
+    <div class="doc-label">Document Title Goes Here<br>Confidential + Proprietary</div>
+  </div>
+
+  <h2 class="section">Effort Estimation</h2>
+
+  <p class="body">
+    The table below summarises the estimated effort per deliverable. Estimates assume [key
+    assumption 1] and [key assumption 2]. Figures are expressed in person-days.
+  </p>
+
+  <div class="doc-table-wrap">
+    <table class="doc-table">
+      <thead>
+        <tr>
+          <th style="width:36%">Deliverable</th>
+          <th style="width:20%; text-align:center">Effort (days)</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Deliverable / Module 1</td>
+          <td style="text-align:center">X</td>
+          <td>Scope qualifier or assumption for this line item.</td>
+        </tr>
+        <tr>
+          <td>Deliverable / Module 2</td>
+          <td style="text-align:center">X</td>
+          <td>Scope qualifier or assumption for this line item.</td>
+        </tr>
+        <tr>
+          <td>Deliverable / Module 3</td>
+          <td style="text-align:center">X</td>
+          <td>Scope qualifier or assumption for this line item.</td>
+        </tr>
+        <tr>
+          <td>Deliverable / Module 4</td>
+          <td style="text-align:center">X</td>
+          <td>Scope qualifier or assumption for this line item.</td>
+        </tr>
+        <tr>
+          <td style="font-weight:600; border-top: 1.5px solid var(--border);">Total</td>
+          <td style="text-align:center; font-weight:700; border-top: 1.5px solid var(--border);">X</td>
+          <td style="border-top: 1.5px solid var(--border);">Excluding [exclusion note, e.g., third-party API delays].</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── BULLET LIST SECTION ───────────────────────────────────── -->
+  <h2 class="section">Repository Layout</h2>
+
+  <p class="body">
+    The framework lives within the application repository so that all artefacts evolve with
+    the code. The proposed structure is described below.
+  </p>
+
+  <ul class="doc-list">
+    <li>
+      <strong>[folder-name]/</strong> — [Unit / primary artefact type], organised into
+      [subfolder A] and [subfolder B].
+    </li>
+    <li>
+      <strong>[folder-name]/</strong> — End-to-end specifications, annotated with [annotation type]
+      comments and serving the dual purpose of [purpose 1] and [purpose 2].
+    </li>
+    <li>
+      <strong>[folder-name]/</strong> — [Load / API] scripts for [tool name].
+    </li>
+    <li>
+      <strong>[folder-name]/</strong> — Assets and outputs for the [pipeline name], including
+      raw captures and the timing manifests.
+    </li>
+    <li>
+      <strong>[config-folder]/</strong> — Commands and orchestration logic that tie [process A],
+      [process B], [process C], and [process D] together.
+    </li>
+  </ul>
+
+  <p class="body">
+    This single repository structure keeps the framework and the [companion system] aligned to
+    one source of truth, which is the central design goal of this architecture.
+  </p>
+
+  <div class="page-footer">
+    <span class="footer-left">Confidential + Proprietary — Wohlig Transformations Pvt. Ltd.</span>
+    <span class="footer-right">Page 5</span>
+  </div>
+
+</section>
+
+</body>
+</html>

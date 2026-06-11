@@ -57,7 +57,7 @@
                 "Active Employee": "Pratik Sawant",
                 "DOJ": "2022-09-05 00:00:00",
                 "Current Role": "Software Developer",
-                "Current Project": "Vaulty",
+                "Current Project": "Vaultify",
                 "Current Work location": "Office",
                 "Project Start": "2026-02-09 00:00:00",
                 "Project End": "2026-11-03 00:00:00",
@@ -156,7 +156,7 @@
                 "Active Employee": "Jagruti Shah",
                 "DOJ": NaN,
                 "Current Role": "Product Manager",
-                "Current Project": "Vaulty",
+                "Current Project": "Vaultify",
                 "Current Work location": "Office",
                 "Project Start": "2026-02-09 00:00:00",
                 "Project End": "2026-11-03 00:00:00",
@@ -211,7 +211,7 @@
                 "Active Employee": "Agam Shah",
                 "DOJ": "2025-11-13 00:00:00",
                 "Current Role": "Gen AI Developer",
-                "Current Project": "Vaulty",
+                "Current Project": "Vaultify",
                 "Current Work location": "Office",
                 "Project Start": "2026-02-09 00:00:00",
                 "Project End": "2026-11-03 00:00:00",
@@ -416,7 +416,22 @@
                 "Reporting To": "Ankit Shrivastav"
             }
         ],
-        "Exit": [],
+        "Exit": [
+            {
+                "No.": 1,
+                "Employee Name": "Aiman Ansari",
+                "LWD": "2026-05-21 00:00:00",
+                "Replaced By": "Non",
+                "Projects": "Pocket Stdio"
+            },
+            {
+                "No.": 2,
+                "Employee Name": "Wajid",
+                "LWD": "2026-05-21 00:00:00",
+                "Replaced By": "Non",
+                "Projects": "Pocket Stdio"
+            }
+        ],
         "Project": [
             {
                 "Sr No.": 1,
@@ -446,15 +461,15 @@
                 "Project Name": "Vaultify",
                 "Client Name": "VATSAL DESAI",
                 "Owner Name": "Jagruti Shah",
-                "Project Team": "Pratik Sawant\nSakshi Patil\nAkshay Ahuja",
+                "Project Team": "Pratik Sawant\nSakshi Patil\nAkshay Ahuja\nAgam Shah\nJagruti Shah",
                 "Project Start Date": "2026-02-09 00:00:00",
                 "Status": "In Progress"
             },
             {
-                "Project Name": "Jindal Steel JARVIS",
+                "Project Name": "Jindal Steel ",
                 "Client Name": "Jindal Steel ",
                 "Owner Name": "Chintan Shah",
-                "Project Team": "Bilal Sani\nJainam Nisar\nNaveed Shaikh",
+                "Project Team": "Bilal Sani\nJainam Nisar\nNaveed Shaikh\nMustafa Mohammed\n\n",
                 "Project Start Date": "2026-05-26 00:00:00",
                 "Status": "In Progress"
             },
@@ -464,6 +479,22 @@
                 "Owner Name": "Chintan Shah",
                 "Project Team": "Rajvee Gala",
                 "Project Start Date": "NaT",
+                "Status": "In Progress"
+            },
+            {
+                "Project Name": "JM Finance",
+                "Client Name": "JM Finance",
+                "Owner Name": "Jagruti Shah",
+                "Project Team": "Osama Patel\nSwaraj Baswad",
+                "Project Start Date": "2026-02-18 00:00:00",
+                "Status": "In Progress"
+            },
+            {
+                "Project Name": "TUI",
+                "Client Name": "TUI",
+                "Owner Name": "Kailash ",
+                "Project Team": "Ramesh Lodh",
+                "Project Start Date": "2026-02-09 00:00:00",
                 "Status": "In Progress"
             }
         ],
@@ -477,6 +508,26 @@
                 "Start Date": "2025-07-14 00:00:00",
                 "End Date": "2026-05-20 00:00:00",
                 "Status": "Closed"
+            },
+            {
+                "Project Name": "Weekly Automation Task",
+                "Client Name": "Wohlig",
+                "Owner Name": "Ankit Shrivastav",
+                "Owner Email": "ankit.shrivastav@wohlig.com",
+                "Project Team": "Shubham Jain\nShubham Satpute\n\n",
+                "Start Date": "2026-06-01 00:00:00",
+                "End Date": "2026-06-16 00:00:00",
+                "Status": "Active"
+            },
+            {
+                "Project Name": "E-mail Automation",
+                "Client Name": "Wohlig",
+                "Owner Name": "Chintan Shah",
+                "Owner Email": "chintan@wohlig.com",
+                "Project Team": "Harsh Mishra\nDhruv Bharwada\n",
+                "Start Date": "2026-06-01 00:00:00",
+                "End Date": "2026-06-16 00:00:00",
+                "Status": "Active"
             }
         ]
     }
